@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0a0d12">
+<title>TACTICAL // Dashboard</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap');
+:root{--bg:#090c11;--panel:#10151d;--panel2:#141b25;--line:#27313d;--muted:#7d8997;--text:#edf2f5;--accent:#c7f36b;--orange:#ff704d}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif;min-height:100vh}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.13;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:40px 40px;mask-image:linear-gradient(to bottom,black,transparent 85%)}
+.topbar{height:76px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 4.5%;position:sticky;top:0;background:rgba(9,12,17,.92);backdrop-filter:blur(14px);z-index:5}
+.brand{display:flex;align-items:center;gap:13px;font-family:'Barlow Condensed';font-weight:900;letter-spacing:2px;font-size:23px}.mark{width:34px;height:34px;border:2px solid var(--accent);display:grid;place-items:center;color:var(--accent);font-size:18px;clip-path:polygon(0 0,100% 0,100% 72%,72% 100%,0 100%)}
+.brand small{display:block;color:var(--muted);font:9px 'DM Mono';letter-spacing:2px;margin-top:1px}
+.topright{display:flex;align-items:center;gap:22px;color:var(--muted);font:11px 'DM Mono';letter-spacing:1px}.status{color:var(--accent);display:flex;align-items:center;gap:8px}.dot{width:7px;height:7px;background:var(--accent);border-radius:50%;box-shadow:0 0 10px var(--accent)}
+.layout{display:grid;grid-template-columns:230px 1fr;max-width:1600px;margin:auto;min-height:calc(100vh - 76px)}
+aside{border-right:1px solid var(--line);padding:30px 18px;position:relative}.navlabel{font:10px 'DM Mono';color:#586473;letter-spacing:2px;padding:0 13px;margin:15px 0 12px}
+nav a{display:flex;align-items:center;gap:13px;padding:13px;border-radius:5px;text-decoration:none;color:#8995a3;font-size:12px;font-weight:600;margin:3px 0;border:1px solid transparent;transition:.2s}
+nav a:hover,nav a.active{background:#18212a;border-color:#2b3943;color:var(--accent)}nav a .ico{width:18px;text-align:center;font-size:15px}
+.sidebottom{position:absolute;bottom:26px;left:25px;right:25px;border-top:1px solid var(--line);padding-top:18px;color:#586473;font:9px 'DM Mono';line-height:1.8;letter-spacing:1px}
+main{padding:40px 4.5% 70px;min-width:0}.eyebrow{color:var(--accent);font:10px 'DM Mono';letter-spacing:2.4px;display:flex;align-items:center;gap:10px}.eyebrow:before{content:"";width:22px;height:1px;background:var(--accent)}
+h1{font:800 clamp(42px,6vw,72px)/.95 'Barlow Condensed';letter-spacing:1px;margin:16px 0 12px;text-transform:uppercase}h1 span{color:var(--accent)}.intro{color:#84909d;font-size:13px;line-height:1.7;max-width:570px;margin:0 0 32px}
+.toolbar{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:13px 0;margin-bottom:22px}.crumb{font:10px 'DM Mono';color:#788492;letter-spacing:1px}.crumb b{color:var(--text);font-weight:400}.date{font:10px 'DM Mono';color:var(--accent);letter-spacing:1px}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}.card{background:linear-gradient(145deg,rgba(20,27,37,.96),rgba(14,19,27,.96));border:1px solid var(--line);padding:20px;position:relative;min-height:150px;overflow:hidden}.card:after{content:"";position:absolute;right:-30px;top:-45px;width:110px;height:110px;border:1px solid rgba(199,243,107,.08);transform:rotate(45deg)}
+.cardhead{display:flex;justify-content:space-between;align-items:center;color:#8b98a6;font:10px 'DM Mono';letter-spacing:1.5px;text-transform:uppercase}.tag{font:9px 'DM Mono';color:var(--accent);border:1px solid #465b31;padding:5px 7px}
+.placeholder{height:65px;margin-top:18px;display:flex;align-items:center;color:#3d4855;font:700 26px 'Barlow Condensed';letter-spacing:2px}.placeholder em{font:10px 'DM Mono';font-style:normal;letter-spacing:1px;color:#65717e;margin-left:12px}
+.wide{grid-column:span 8}.narrow{grid-column:span 4}.half{grid-column:span 6}.third{grid-column:span 4}.full{grid-column:span 12}
+.visual{height:170px;margin-top:17px;border:1px dashed #35414e;background:repeating-linear-gradient(135deg,rgba(255,255,255,.018) 0 1px,transparent 1px 10px);display:grid;place-items:center;color:#586574;font:10px 'DM Mono';letter-spacing:2px}
+.lines{display:grid;gap:10px;margin-top:20px}.line{height:7px;background:#202a35;border-radius:2px}.line:nth-child(2){width:75%}.line:nth-child(3){width:54%}
+.footer{border-top:1px solid var(--line);margin-top:30px;padding-top:17px;display:flex;justify-content:space-between;color:#56616e;font:9px 'DM Mono';letter-spacing:1.2px}
+.mobilemenu{display:none;background:none;border:1px solid var(--line);color:var(--accent);padding:8px 11px}
+@media(max-width:800px){.layout{grid-template-columns:1fr}aside{display:none;border-right:0;border-bottom:1px solid var(--line);padding:12px 18px}.layout.menu-open aside{display:block}.sidebottom{display:none}nav{display:grid;grid-template-columns:repeat(2,1fr)}.topbar{padding:0 5%;height:66px}.mobilemenu{display:block}.topright .status{display:none}main{padding:30px 5% 55px}.wide,.narrow{grid-column:span 12}.half,.third{grid-column:span 6}}
+@media(max-width:480px){.topright{gap:8px}.topright>span:first-child{display:none}.grid{gap:10px}.half,.third{grid-column:span 12}.card{min-height:130px;padding:16px}h1{font-size:48px}.toolbar{align-items:flex-start;gap:10px;flex-direction:column}.footer{gap:12px;flex-direction:column}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><div class="mark">⌁</div><div>TACTICAL<span style="color:var(--accent)">.</span><small>YOUR PLATFORM / YOUR RULES</small></div></div>
+  <div class="topright"><span>BASE TEMPLATE</span><span class="status"><i class="dot"></i> SYSTEM READY</span><button class="mobilemenu" onclick="document.querySelector('.layout').classList.toggle('menu-open')">MENU</button></div>
+</header>
+<div class="layout">
+<aside>
+  <div class="navlabel">NAVIGATION</div>
+  <nav>
+    <a class="active" href="#overview"><span class="ico">▦</span> Overview</a>
+    <a href="#section-01"><span class="ico">◈</span> Section 01</a>
+    <a href="#section-02"><span class="ico">⌗</span> Section 02</a>
+    <a href="#section-03"><span class="ico">◎</span> Section 03</a>
+    <a href="#section-04"><span class="ico">▤</span> Section 04</a>
+  </nav>
+  <div class="navlabel">WORKSPACE</div>
+  <nav><a href="#section-05"><span class="ico">＋</span> Add section</a></nav>
+  <div class="sidebottom">TEMPLATE VERSION 1.0<br>CONTENT NOT CONFIGURED<br>© YOUR BRAND</div>
+</aside>
+<main id="overview">
+  <div class="eyebrow">WELCOME / OVERVIEW</div>
+  <h1>YOUR NEXT<br><span>MISSION</span> STARTS HERE.</h1>
+  <p class="intro">A clean starting point for your own content. Replace this text, rename the sections, and make this space yours.</p>
+  <div class="toolbar"><div class="crumb">HOME&nbsp; / &nbsp;<b>OVERVIEW</b></div><div class="date">[ YOUR DATE / STATUS ]</div></div>
+  <div class="grid">
+    <section class="card wide"><div class="cardhead">Main feature <span class="tag">PLACEHOLDER</span></div><div class="placeholder">YOUR MAIN CONTENT <em>— ADD DETAILS HERE</em></div><div class="lines"><div class="line"></div><div class="line"></div><div class="line"></div></div></section>
+    <section class="card narrow"><div class="cardhead">Quick panel <span>01 / 04</span></div><div class="placeholder">EMPTY STATE</div><div class="lines"><div class="line"></div><div class="line"></div></div></section>
+    <section class="card half" id="section-01"><div class="cardhead">Section 01 <span class="tag">EDIT ME</span></div><div class="visual">CONTENT AREA / 01</div></section>
+    <section class="card half" id="section-02"><div class="cardhead">Section 02 <span class="tag">EDIT ME</span></div><div class="visual">CONTENT AREA / 02</div></section>
+    <section class="card third" id="section-03"><div class="cardhead">Section 03</div><div class="placeholder">— — —</div><div class="lines"><div class="line"></div><div class="line"></div></div></section>
+    <section class="card third" id="section-04"><div class="cardhead">Section 04</div><div class="placeholder">— — —</div><div class="lines"><div class="line"></div><div class="line"></div></div></section>
+    <section class="card third" id="section-05"><div class="cardhead">New section</div><div class="placeholder">＋ ADD CONTENT</div><div class="lines"><div class="line"></div><div class="line"></div></div></section>
+  </div>
+  <div class="footer"><span>BUILT FOR YOUR CONTENT</span><span>DESIGN / STRUCTURE / PLACEHOLDERS</span></div>
+</main>
+</div>
+<script>
+document.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>{document.querySelectorAll('nav a').forEach(x=>x.classList.remove('active'));a.classList.add('active');document.querySelector('.layout').classList.remove('menu-open')}));
+</script>
+</body></html>
